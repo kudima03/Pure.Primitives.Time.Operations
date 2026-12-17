@@ -19,8 +19,8 @@ Temporal comparison conditions and ordering utilities for **Pure** `ITime` primi
 | `NotEqualCondition` | Not all values represent the same time-of-day |
 | `BeforeCondition` | Each value in the sequence is strictly earlier than the previous |
 | `AfterCondition` | Each value in the sequence is strictly later than the previous |
-| `NotBeforeCondition` | The sequence is not strictly descending |
-| `NotAfterCondition` | The sequence is not strictly ascending |
+| `NotBeforeCondition` | Each value is earlier than or equal to the next (non-decreasing order); a single value is `true`, an empty sequence throws `ArgumentException` |
+| `NotAfterCondition` | Each value is later than or equal to the next (non-increasing order); a single value is `true`, an empty sequence throws `ArgumentException` |
 
 All condition types accept `params IEnumerable<ITime>` and implement `IBool`. Comparison covers hour, minute, second, millisecond, microsecond, and nanosecond fields.
 
