@@ -9,7 +9,7 @@ Temporal comparison conditions and ordering utilities for **Pure** `ITime` primi
 
 ## Overview
 
-`Pure.Primitives.Time.Operations` provides six condition types that evaluate temporal relationships between `ITime` values, plus a `TimeComparer` for ordering. Every condition implements `IBool`, so results compose naturally with other Pure primitives.
+`Pure.Primitives.Time.Operations` provides six condition types that evaluate temporal relationships between `ITime` values. Every condition implements `IBool`, so results compose naturally with other Pure primitives.
 
 ## Types
 
@@ -21,7 +21,6 @@ Temporal comparison conditions and ordering utilities for **Pure** `ITime` primi
 | `AfterCondition` | Each value in the sequence is strictly later than the previous |
 | `NotBeforeCondition` | The sequence is not strictly descending |
 | `NotAfterCondition` | The sequence is not strictly ascending |
-| `TimeComparer` | `IComparer<ITime>` for ordering time values |
 
 All condition types accept `params IEnumerable<ITime>` and implement `IBool`. Comparison covers hour, minute, second, millisecond, microsecond, and nanosecond fields.
 
