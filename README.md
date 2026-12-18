@@ -24,6 +24,8 @@ Temporal comparison conditions and ordering utilities for **Pure** `ITime` primi
 
 All condition types accept `params IEnumerable<ITime>` and implement `IBool`. Comparison covers hour, minute, second, millisecond, microsecond, and nanosecond fields.
 
+`Equals`, `GetHashCode` and `ToString` throw `NotSupportedException` on every condition; compare `BoolValue` instead.
+
 ## Dependencies
 
 - [`Pure.Primitives.Abstractions`](https://github.com/kudima03/Pure.Primitives.Abstractions) — `ITime` and `IBool` interfaces
