@@ -109,6 +109,31 @@ public sealed record BeforeConditionTests
     }
 
     [Fact]
+    public void TakesPositiveResultOnDescendingNanosecondsOnly()
+    {
+        IBool equality = new BeforeCondition(
+            new Time(
+                new UShort(1),
+                new UShort(1),
+                new UShort(1),
+                new UShort(1),
+                new UShort(1),
+                new UShort(2)
+            ),
+            new Time(
+                new UShort(1),
+                new UShort(1),
+                new UShort(1),
+                new UShort(1),
+                new UShort(1),
+                new UShort(1)
+            )
+        );
+
+        Assert.True(equality.BoolValue);
+    }
+
+    [Fact]
     public void ProduceTrueOnSingleElementInCollection()
     {
         IBool equality = new BeforeCondition(new CurrentTime());

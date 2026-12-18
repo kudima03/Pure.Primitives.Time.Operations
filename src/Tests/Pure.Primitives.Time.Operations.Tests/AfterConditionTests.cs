@@ -1,4 +1,5 @@
 using Pure.Primitives.Abstractions.Bool;
+using Pure.Primitives.Number;
 using Pure.Primitives.Random.Time;
 
 namespace Pure.Primitives.Time.Operations.Tests;
@@ -73,6 +74,31 @@ public sealed record AfterConditionTests
         );
 
         Assert.False(equality.BoolValue);
+    }
+
+    [Fact]
+    public void TakesPositiveResultOnAscendingNanosecondsOnly()
+    {
+        IBool equality = new AfterCondition(
+            new Time(
+                new UShort(1),
+                new UShort(1),
+                new UShort(1),
+                new UShort(1),
+                new UShort(1),
+                new UShort(1)
+            ),
+            new Time(
+                new UShort(1),
+                new UShort(1),
+                new UShort(1),
+                new UShort(1),
+                new UShort(1),
+                new UShort(2)
+            )
+        );
+
+        Assert.True(equality.BoolValue);
     }
 
     [Fact]
