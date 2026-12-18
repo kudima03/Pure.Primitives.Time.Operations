@@ -1,4 +1,5 @@
 using Pure.Primitives.Abstractions.Bool;
+using Pure.Primitives.Number;
 using Pure.Primitives.Random.Time;
 
 namespace Pure.Primitives.Time.Operations.Tests;
@@ -76,6 +77,31 @@ public sealed record AfterConditionTests
     }
 
     [Fact]
+    public void TakesPositiveResultOnAscendingNanosecondsOnly()
+    {
+        IBool equality = new AfterCondition(
+            new Time(
+                new UShort(1),
+                new UShort(1),
+                new UShort(1),
+                new UShort(1),
+                new UShort(1),
+                new UShort(1)
+            ),
+            new Time(
+                new UShort(1),
+                new UShort(1),
+                new UShort(1),
+                new UShort(1),
+                new UShort(1),
+                new UShort(2)
+            )
+        );
+
+        Assert.True(equality.BoolValue);
+    }
+
+    [Fact]
     public void ProduceTrueOnSingleElementInCollection()
     {
         IBool equality = new AfterCondition(new CurrentTime());
@@ -87,6 +113,24 @@ public sealed record AfterConditionTests
     {
         IBool equality = new AfterCondition();
         _ = Assert.Throws<ArgumentException>(() => equality.BoolValue);
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEquals()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new AfterCondition(new RandomTime()).Equals(
+                new AfterCondition(new RandomTime())
+            )
+        );
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new AfterCondition(new RandomTime()).Equals(new object())
+        );
     }
 
     [Fact]

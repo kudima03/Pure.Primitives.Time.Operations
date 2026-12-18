@@ -41,6 +41,11 @@ public sealed record BeforeCondition : IBool
         }
     }
 
+    public bool Equals(BeforeCondition? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

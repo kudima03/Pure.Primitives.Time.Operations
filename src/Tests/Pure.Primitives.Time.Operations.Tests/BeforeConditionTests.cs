@@ -109,6 +109,31 @@ public sealed record BeforeConditionTests
     }
 
     [Fact]
+    public void TakesPositiveResultOnDescendingNanosecondsOnly()
+    {
+        IBool equality = new BeforeCondition(
+            new Time(
+                new UShort(1),
+                new UShort(1),
+                new UShort(1),
+                new UShort(1),
+                new UShort(1),
+                new UShort(2)
+            ),
+            new Time(
+                new UShort(1),
+                new UShort(1),
+                new UShort(1),
+                new UShort(1),
+                new UShort(1),
+                new UShort(1)
+            )
+        );
+
+        Assert.True(equality.BoolValue);
+    }
+
+    [Fact]
     public void ProduceTrueOnSingleElementInCollection()
     {
         IBool equality = new BeforeCondition(new CurrentTime());
@@ -120,6 +145,24 @@ public sealed record BeforeConditionTests
     {
         IBool equality = new BeforeCondition();
         _ = Assert.Throws<ArgumentException>(() => equality.BoolValue);
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEquals()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new BeforeCondition(new RandomTime()).Equals(
+                new BeforeCondition(new RandomTime())
+            )
+        );
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new BeforeCondition(new RandomTime()).Equals(new object())
+        );
     }
 
     [Fact]
